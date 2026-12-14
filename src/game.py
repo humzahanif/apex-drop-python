@@ -93,9 +93,11 @@ class Game:
         for bullet in self.bullets: bullet.update(self, dt)
         self.bullets = [b for b in self.bullets if b.alive]
         self.zone.update(dt, [self.player] + self.bots, self.add_kill_feed)
-        self.muzzle_flashes = [m for m in self.muzzle_flashes if (m.update({"life": m["life"] - dt}) or m["life"] - dt) > 0]
+        for m in self.muzzle_flashes:
+            m["life"] -= dt
         self.muzzle_flashes = [m for m in self.muzzle_flashes if m["life"] > 0]
-        self.impacts = [i for i in self.impacts if (i.__setitem__("life", i["life"] - dt) or i["life"]) > 0]
+        for i in self.impacts:
+            i["life"] -= dt
         self.impacts = [i for i in self.impacts if i["life"] > 0]
         for k in self.kill_feed: k["time"] -= dt
         self.kill_feed = [k for k in self.kill_feed if k["time"] > 0][:6]
