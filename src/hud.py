@@ -2,6 +2,7 @@ import math
 import pygame
 from typing import List, Dict, Tuple, TYPE_CHECKING
 from . import constants as C
+from .utils import distance
 
 if TYPE_CHECKING:
     from .game import Game
